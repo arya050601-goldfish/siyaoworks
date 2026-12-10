@@ -361,46 +361,79 @@
     .egg-inputs {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .input-row {
+    .field-group {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .field-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      line-height: 1.5;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .field-opt {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .input-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
-      transition: border-color 0.2s ease;
+      padding: 10px 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .input-row:focus-within {
+    .input-box:focus-within {
       border-color: var(--accent);
       background: var(--surface);
     }
 
-    .input-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 20px;
-    }
-
-    .input-row input {
+    .input-box textarea {
+      display: block;
       border: none;
       background: transparent;
       width: 100%;
-      font-size: 14px;
+      font-size: 16px;
+      line-height: 1.55;
       color: var(--ink);
       outline: none;
       font-family: inherit;
+      resize: vertical;
+      overflow-y: auto;
+      min-height: 26px;
     }
 
-    .input-row input::placeholder {
+    .input-box textarea::placeholder {
       color: var(--muted);
-      opacity: 0.75;
+      opacity: 0.68;
+      font-size: 14px;
     }
 
     .tag-picker {
@@ -609,21 +642,44 @@
       </div>
 
       <div class="egg-inputs">
-        <div class="input-row">
-          <span class="input-num">01</span>
-          <input id="egg1" type="text" placeholder="今天有哪一口好吃的、好玩的瞬间，或让你心里一暖的小事？" />
+        <div class="field-group">
+          <label class="field-label" for="egg1">
+            <span class="field-num">01</span>
+            <span>今天有哪一口好吃的、好玩的瞬间，或让你心里一暖的小事？</span>
+          </label>
+          <div class="input-box">
+            <textarea id="egg1" rows="2" placeholder="随手写一句，或直接语音输入…"></textarea>
+          </div>
         </div>
-        <div class="input-row">
-          <span class="input-num">02</span>
-          <input id="egg2" type="text" placeholder="（选填）还有第二件让你觉得“活着挺不错”的画面吗？" />
+
+        <div class="field-group">
+          <label class="field-label" for="egg2">
+            <span class="field-num">02</span>
+            <span>还有第二件让你觉得“活着挺不错”的画面吗？<span class="field-opt">选填</span></span>
+          </label>
+          <div class="input-box">
+            <textarea id="egg2" rows="1" placeholder="想到就记，没有就空着…"></textarea>
+          </div>
         </div>
-        <div class="input-row">
-          <span class="input-num">03</span>
-          <input id="egg3" type="text" placeholder="（选填）第三件彩蛋，或者留白也完全没关系" />
+
+        <div class="field-group">
+          <label class="field-label" for="egg3">
+            <span class="field-num">03</span>
+            <span>第三件彩蛋，或者留白也完全没关系<span class="field-opt">选填</span></span>
+          </label>
+          <div class="input-box">
+            <textarea id="egg3" rows="1" placeholder="留白也算完成…"></textarea>
+          </div>
         </div>
-        <div class="input-row">
-          <span class="input-num">🎬</span>
-          <input id="episodeTitle" type="text" placeholder="（选填）给今天这集《地球 Online》起个好玩的名字" />
+
+        <div class="field-group">
+          <label class="field-label" for="episodeTitle">
+            <span class="field-num">🎬</span>
+            <span>给今天这集《地球 Online》起个好玩的名字<span class="field-opt">选填</span></span>
+          </label>
+          <div class="input-box">
+            <textarea id="episodeTitle" rows="1" placeholder="例如：《酸汤火锅与晚风》"></textarea>
+          </div>
         </div>
       </div>
 
