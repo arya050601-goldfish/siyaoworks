@@ -874,7 +874,9 @@
       el.questTime.textContent = next.time;
       el.questName.textContent = next.name;
       el.questDesc.textContent = next.desc;
-      el.questAccepted.classList.toggle('show', !!document.getElementById(feedbackId(next)));
+      const note = document.getElementById(feedbackId(next));
+      el.questAccepted.classList.toggle('show', !!note);
+      if (note) document.getElementById('questFeedbackList').prepend(note.form);
     }
 
     el.categoryPills.addEventListener('click', e => {
