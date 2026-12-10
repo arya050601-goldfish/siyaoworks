@@ -321,6 +321,17 @@
       display: block;
     }
 
+    .quest-feedback {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .quest-feedback .btn { justify-self: start; }
+    .quest-feedback h3 { margin: 0; font-size: 16px; }
+
     .btn-row {
       display: flex;
       gap: 10px;
@@ -625,7 +636,7 @@
         </div>
         <h3 class="quest-name" id="questName">加载中...</h3>
         <p class="quest-desc" id="questDesc"></p>
-        <div class="quest-accepted" id="questAccepted">✦ 已收进今晚的口袋。玩完不用交作业，自己觉得有意思就行。</div>
+        <div class="quest-accepted" id="questAccepted">✦ 已接下，玩完可以在下方写支线反馈。</div>
       </div>
 
       <div class="btn-row">
@@ -633,6 +644,15 @@
         <button class="btn" id="acceptBtn" type="button">今晚就玩这个</button>
         <button class="btn" id="icsBtn" type="button" title="导出工作日19:30提醒到手机日历">📅 导出19:30周中提醒</button>
       </div>
+      <div id="questFeedbackList"></div>
+      <template id="questFeedbackTemplate">
+        <form class="quest-feedback">
+          <h3></h3>
+          <label class="field-label">这次试了什么？有什么发现？</label>
+          <div class="input-box"><textarea rows="2"></textarea></div>
+          <button class="btn" type="submit">把反馈存进图鉴</button>
+        </form>
+      </template>
     </section>
 
     <section class="card">
@@ -842,18 +862,19 @@
       }
     });
 
-    function drawQuest() {
+    function drawQuest(preselected) {
       const pool = currentCat === '全部' ? QUESTS : QUESTS.filter(q => q.cat === currentCat);
       let next = pool[Math.floor(Math.random() * pool.length)];
       if (pool.length > 1 && currentQuest && next.name === currentQuest.name) {
         next = pool[(pool.indexOf(next) + 1) % pool.length];
       }
+      if (preselected) next = preselected;
       currentQuest = next;
       el.questCat.textContent = '🏷️ ' + next.cat;
       el.questTime.textContent = next.time;
       el.questName.textContent = next.name;
       el.questDesc.textContent = next.desc;
-      el.questAccepted.classList.remove('show');
+      el.questAccepted.classList.toggle('show', !!document.getElementById(feedbackId(next)));
     }
 
     el.categoryPills.addEventListener('click', e => {
@@ -865,9 +886,48 @@
       drawQuest();
     });
 
-    el.drawBtn.addEventListener('click', drawQuest);
+    el.drawBtn.addEventListener('click', () => drawQuest());
+
+    const draftKey = quest => 'earth_online_quest_draft_v1:' + quest.name;
+    const feedbackId = quest => 'quest-note-' + QUESTS.indexOf(quest);
+
+    function openFeedback(quest, draft) {
+      const id = feedbackId(quest);
+      const existing = document.getElementById(id);
+      if (existing) return existing.form;
+      const form = document.getElementById('questFeedbackTemplate').content.firstElementChild.cloneNode(true);
+      const note = form.querySelector('textarea');
+      note.id = id;
+      note.value = draft;
+      form.querySelector('h3').textContent = '支线反馈 · ' + quest.name;
+      form.querySelector('label').htmlFor = id;
+      note.addEventListener('input', () => localStorage.setItem(draftKey(quest), note.value));
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const feedback = note.value.trim();
+        if (!feedback) {
+          note.focus();
+          showToast('写一句这次的经历就能存');
+          return;
+        }
+        const logs = getLogs();
+        logs.unshift({ id: Date.now(), date: todayStr(), title: '支线反馈', quest: quest.name, items: [feedback], tags: [] });
+        saveLogs(logs);
+        localStorage.removeItem(draftKey(quest));
+        form.remove();
+        if (currentQuest === quest) el.questAccepted.classList.remove('show');
+        renderLogs();
+        showToast('支线反馈已存进图鉴');
+      });
+      document.getElementById('questFeedbackList').prepend(form);
+      return form;
+    }
 
     el.acceptBtn.addEventListener('click', () => {
+      const key = draftKey(currentQuest);
+      const draft = localStorage.getItem(key) || '';
+      localStorage.setItem(key, draft);
+      openFeedback(currentQuest, draft).scrollIntoView({ block: 'nearest' });
       el.questAccepted.classList.add('show');
       showToast('已接下支线：' + currentQuest.name);
     });
@@ -1055,7 +1115,16 @@
     });
 
     renderMode();
-    drawQuest();
+    let pendingQuest;
+    for (const quest of QUESTS) {
+      const draft = localStorage.getItem(draftKey(quest));
+      if (draft !== null) {
+        openFeedback(quest, draft);
+        pendingQuest = quest;
+      }
+    }
+    const linkedQuest = new URLSearchParams(location.search).get('quest');
+    drawQuest(QUESTS.find(quest => quest.name === linkedQuest) || pendingQuest);
     renderLogs();
   </script>
 </body>
