@@ -217,6 +217,132 @@
       border-color: var(--accent);
     }
 
+    .discovery {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      padding: 6px 20px 6px 12px;
+      border: 0;
+      border-radius: var(--radius);
+      background: radial-gradient(ellipse at 18% 110%, #2e696a, transparent 63%), #163d45;
+      box-shadow: var(--shadow);
+      color: #fffcf4;
+      text-align: left;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .discovery svg { width: 90px; flex: none; transition: transform .25s; }
+    .discovery:hover svg { transform: translateY(-2px) rotate(-5deg); }
+    .discovery strong { display: block; font-size: 18px; line-height: 1.5; }
+    .discovery small { display: block; color: #d7eeea; font-size: 13px; line-height: 1.6; }
+    .discovery-arrow {
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      flex: none;
+      width: 38px;
+      height: 38px;
+      color: #173c42;
+      background: #ffda87;
+      border-radius: 50%;
+      font: 24px/1 Arial, sans-serif;
+    }
+    .discovery:hover .discovery-arrow { background: #ffe9b9; }
+    .discovery:focus-visible, .discovery-panel :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .discovery-panel {
+      max-width: none;
+      width: min(448px, 100% - 28px);
+      max-height: 90vh;
+      max-height: 90dvh;
+      padding: 0;
+      border: none;
+      border-radius: 24px;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 20px 72px #10292f40;
+      overscroll-behavior: contain;
+    }
+    .discovery-panel::backdrop { background: rgba(13, 32, 34, .53); }
+    .discovery-panel header, .discovery-panel footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .discovery-panel header {
+      padding: 10px 12px 10px 22px;
+      color: #ffe4a8;
+      background: #163d45;
+      font-size: 14px;
+      letter-spacing: .05em;
+      font-weight: 600;
+    }
+    .discovery-panel button {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    #boredClose { width: 44px; padding: 0; background: transparent; color: white; font: 26px/1 Arial; }
+    #boredClose:hover { background: #ffffff20; }
+    .discovery-copy { padding: 24px; }
+    .discovery-copy h2 {
+      margin: 0 0 14px;
+      font: 700 24px/1.45 var(--font-serif);
+      text-wrap: balance;
+    }
+    .discovery-copy p { margin: 0; font-size: 16px; line-height: 1.85; white-space: pre-line; }
+    .discovery-copy a {
+      display: inline-block;
+      padding: 10px 0;
+      margin: 8px 0 -8px;
+      color: #17675e;
+      text-underline-offset: 4px;
+      font-size: 14px;
+    }
+    #boredActions { display: flex; gap: 8px; flex-wrap: wrap; }
+    #boredActions:not(:empty) { margin-top: 16px; }
+    #boredActions button { color: var(--ink); background: var(--surface-soft); }
+    #boredActions button:is(:hover, [aria-pressed="true"]) { background: #ffdf9e; color: #473113; }
+    #boredResult:not(:empty) {
+      margin-top: 16px;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: #194d47;
+      border-radius: 12px;
+      background: #e5f2eb;
+    }
+    .discovery-panel footer {
+      margin: 0 22px;
+      padding: 16px 0 20px;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    #boredNext { min-width: 114px; color: #fff; background: #195b57; }
+    #boredNext:hover { background: #123f40; }
+    @media (max-width: 420px) {
+      .discovery { gap: 8px; padding: 8px 12px 8px 6px; }
+      .discovery svg { width: 66px; }
+      .discovery small { font-size: 12px; }
+      .discovery-arrow { width: 32px; height: 32px; }
+      .discovery-copy { padding: 20px; }
+      .discovery-copy h2 { font-size: 21px; }
+      .discovery-panel footer { margin: 0 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .discovery:hover svg { transform: none; }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -614,6 +740,49 @@
       <div class="banner-text" id="bannerText"></div>
       <button class="banner-edit" id="editMottoBtn" type="button">改我的暗号</button>
     </div>
+
+    <button class="discovery" id="boredBtn" type="button" aria-haspopup="dialog" aria-controls="boredPanel">
+      <svg viewBox="0 0 100 74" fill="none" aria-hidden="true">
+        <g fill="#ffda87">
+          <path d="M14 16q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7M81 6q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8"/>
+          <circle cx="27" cy="8" r="1.5"/><circle cx="87" cy="51" r="2"/><circle cx="16" cy="60" r="2"/>
+        </g>
+        <g transform="rotate(-16 50 37)">
+          <circle cx="50" cy="37" r="29" fill="#7fc2b4" stroke="#daeade" stroke-width="1.8"/>
+          <path d="M23 31q32-9 54 4c4 38-53 43-54-4Z" fill="#377c80"/>
+          <path d="M29 25q3-7 14-11" stroke="#fff8df" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 38q-6-12-19-9 1 6 8 10-6 2-7 10 12-1 18-11Z" fill="#ff8652"/>
+          <path d="M42 32q5-14 16-7l4 6" fill="#ff9c54"/>
+          <path d="M37 38q20-22 32-2-5 20-32 2Z" fill="#ffad51"/>
+          <path d="M37 38q16 6 32-2-5 20-32 2Z" fill="#ffe39b"/>
+          <path d="M53 36q-8-2-10 6 8 1 10-6" fill="#e46533"/>
+          <circle cx="61" cy="33" r="3.6" fill="#fff9df"/><circle cx="62" cy="33" r="2" fill="#183c42"/>
+          <circle cx="71" cy="28" r="2" stroke="#fffcf4"/>
+          <path d="M21 37C-28 47 52 69 92 46Q101 40 79 37" stroke="#ffe2a5" stroke-width="2"/>
+        </g>
+      </svg>
+      <span><strong>我无聊了</strong><small>看奇闻、猜谜、逛奇怪网站</small></span>
+      <span class="discovery-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <dialog class="discovery-panel" id="boredPanel" aria-labelledby="boredTitle">
+      <header>
+        <span id="boredKind"></span>
+        <button id="boredClose" type="button" aria-label="关闭">×</button>
+      </header>
+      <div class="discovery-copy">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="boredTitle"></h2>
+          <p id="boredText"></p>
+        </div>
+        <div id="boredActions"></div>
+        <p id="boredResult" role="status"></p>
+      </div>
+      <footer>
+        <span>地球 Online ✦</span>
+        <button type="button" id="boredNext" autofocus>换一个 ↻</button>
+      </footer>
+    </dialog>
 
     <section class="card">
       <div class="card-head">
@@ -1128,6 +1297,208 @@
     const linkedQuest = new URLSearchParams(location.search).get('quest');
     drawQuest(QUESTS.find(quest => quest.name === linkedQuest) || pendingQuest);
     renderLogs();
+  </script>
+  <script>
+    (() => {
+      const cards = [
+        {
+          id: 'goats', kind: '奇妙生意', title: '谷歌租了两百只羊',
+          text: '2009 年春天，谷歌总部有片草地要修剪。他们跟一家放牧公司租来约两百只山羊，连吃了一星期。\n草剪了，肥也施了。谷歌算了笔账，花费跟请人割草差不多。羊还更好看。',
+          link: ['读谷歌当年的博客', 'https://googleblog.blogspot.com/2009/05/mowing-with-goats.html']
+        },
+        {
+          id: 'ice', kind: '奇妙生意', title: '这家酒店，春天退回河里',
+          text: '瑞典的 ICEHOTEL 有一座冬季馆，建材取自门口的托尔讷河。艺术家在冰里雕出一间间客房。\n春天来了，客人退房，房间也跟着化掉，流回河里。下个冬天再来，住的就真是另一家酒店了。',
+          link: ['去看冬季馆的房间', 'https://www.icehotel.com/icehotel-winter']
+        },
+        {
+          id: 'foley', kind: '冷门职业', title: '电影里的鸟，可能是双手套',
+          text: '把两只厨房橡胶手套吹鼓，互相拍打。听起来像什么？\n电影拟音师会拿它配鸟扑棱翅膀的声音。要是镜头切到一个人掰响指关节，拟音师手里可能攥着一颗松果。',
+          link: ['看伯克利音乐学院的拟音师介绍', 'https://www.berklee.edu/careers/roles/foley-artist']
+        },
+        {
+          id: 'nose', kind: '冷门职业', title: '空间站有一批地面试闻员',
+          text: '地球上的房间有怪味，还能开窗。空间站里就麻烦了。\nNASA 有一组志愿者，专门闻准备送上去的东西。材料要先通过有毒气体检测，人的鼻子也得通过考试，连混在样品里那些没味道的都要认出来。',
+          link: ['看 NASA 怎么考鼻子', 'https://www.nasa.gov/centers-and-facilities/white-sands/odor-evaluation/']
+        },
+        {
+          id: 'bly', kind: '别样人生', title: '她比小说快了八天',
+          text: '1889 年，记者内莉·布莱读了《八十天环游地球》，索性自己跑了一趟。报纸每天更新她到了哪儿。\n她用了 72 天。这个纪录只保住了几个月，又有人出发了，用了 67 天。',
+          link: ['读美国国家妇女历史博物馆的人物小传', 'https://www.womenshistory.org/stories/biographies/nellie-bly']
+        },
+        {
+          id: 'ducks', kind: '别样人生', title: '一间屋子装不下她的小黄鸭',
+          text: '夏洛特·李给橡皮鸭专门腾了间屋。2003 年第一次正式清点，已经有 1,439 只不同的鸭子。\n后来连鸭子房也装不下了。吉尼斯世界纪录列出的数量已经过万，还不算重样的。',
+          link: ['去吉尼斯看这群鸭子', 'https://www.guinnessworldrecords.com/world-records/largest-collection-of-rubber-ducks']
+        },
+        {
+          id: 'hen', kind: '别样人生', title: '那个在鸡窝里等了几小时的女孩',
+          text: '小时候的珍·古道尔很想亲眼看看母鸡究竟怎么下蛋。她钻进鸡窝，安静地等了好几个小时，把妈妈吓了一跳。\n后来，她跑到坦桑尼亚的贡贝，蹲守的对象换成了黑猩猩。',
+          link: ['读珍·古道尔自己讲的故事', 'https://achievement.org/achiever/jane-goodall/']
+        },
+        {
+          id: 'rat', kind: '科学奇闻', title: '实验室里，大鼠学会了开车',
+          text: '里士满大学的研究者拿装麦片的塑料盒做了辆小车。大鼠抓住一根细金属丝，车就往前跑。\n没过多久，它们连方向也会控制了，能把车开到放着麦片圈的地方。',
+          link: ['看研究者写的学车经过', 'https://magazine.richmond.edu/article/-/25752/i-taught-rats-to-drive-but-they-taught-me-to-enjoy-the-ride.html']
+        },
+        {
+          id: 'octopus', kind: '科学奇闻', title: '一只章鱼朝邻居扔了把泥',
+          text: '澳大利亚海底的镜头拍到，章鱼会把淤泥拢进腕足间，再用漏斗喷出一股水，把泥打出去。有时正好打中另一只章鱼。\n有些投掷看起来还特意调过角度。至于是不是存心的，研究者没把话说死。',
+          link: ['看论文里的投掷姿势', 'https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0276482']
+        },
+        {
+          id: 'venus', kind: '科学奇闻', title: '金星还没转完身，一年就过了',
+          text: '假如金星一边绕太阳跑，一边慢悠悠地原地转身，哪件事先做完？\n它绕太阳一圈要 225 个地球日，自己转一圈却要 243 个地球日。过完年，还得再等 18 天，它才转完那个身。',
+          link: ['去 NASA 看金星怎么转', 'https://science.nasa.gov/venus/venus-facts/']
+        },
+        {
+          id: 'zoom', kind: '好玩的网站', title: '一幅永远走不到头的画',
+          text: '盯住画面正中的一个小点。它越来越近，近到把整个屏幕填满，里面居然还有另一幅画。\n好几位画家接力，把这条路画成了一个圈。',
+          link: ['走进 Zoomquilt', 'https://zoomquilt.org/']
+        },
+        {
+          id: 'radio', kind: '好玩的网站', title: '转一下地球，偷听一座城',
+          text: '这颗地球上的绿点会出声。手指拨到哪里，就能听到当地电台此刻在播什么。\n最有意思的是，切过去的时候可能刚巧赶上一段当地广告。',
+          link: ['打开 Radio Garden', 'https://radio.garden/']
+        },
+        {
+          id: 'window', kind: '好玩的网站', title: '借一扇别人家的窗',
+          text: '世界各地的人把自己窗外的一小段风景录下来，放在这里。打开一扇窗，可能是别人阳台上的雨，也可能是远处一辆慢慢开过的车。',
+          link: ['去 WindowSwap 开窗', 'https://www.window-swap.com/']
+        },
+        {
+          id: 'web', kind: '好玩的网站', title: '互联网也有古董店',
+          text: '有人从 1994 到 2009 年的 GeoCities 个人主页里，捡回一大堆小动画、图标和文字，拼成了一个花花绿绿的世界。\n里面还有一款猫咪浏览器，叫 Catscape Navigator。',
+          link: ['逛逛 Cameron’s World', 'https://www.cameronsworld.net/']
+        },
+        {
+          id: 'museum', kind: '现实小游戏', title: '你手边这件东西，出土了',
+          text: '公元 3026 年，考古队挖出了离你右手最近的东西。馆长只看了一眼，就决定把它摆在大厅正中。',
+          play: '看看展品说明',
+          outcomes: ['《召唤同事的法器》\n据说它一丢失，整间屋子的人都会站起来。', '《人类幼崽的献礼》\n边角有磨损。推测献礼对象曾多次拒收。', '《古代计时器》\n使用者每隔一会儿就要看它一眼，然后感叹时间过得好快。']
+        },
+        {
+          id: 'eyes', kind: '现实小游戏', title: '房间里有个家伙在看你',
+          text: '插座、抽屉把手、背包上的两颗铆钉……随便哪两个点长得像眼睛，底下再来条缝，这张脸就很难看不见了。',
+          play: '听听它在嘀咕什么',
+          outcomes: ['“别看了，我也刚认出你。”', '“你总算发现了。接下来轮到我躲。”', '“麻烦往旁边挪一点，我也在看那块屏幕。”']
+        },
+        {
+          id: 'sound', kind: '现实小游戏', title: '给刚才那声响配个画面',
+          text: '空调嗡了一声，楼上咚了一下，或者远处有辆车开过去。把你耳边的动静当成一段电影原声。',
+          play: '切到电影画面',
+          outcomes: ['月球背面，第一台洗衣机进入脱水模式。', '凌晨三点，一只猫绕开所有警报器，打翻了唯一的花瓶。', '海底隧道通车了。首班车上只有一条坚持买票的鱼。']
+        },
+        {
+          id: 'lockers', kind: '原创推理 · 虚构', title: '失物招领处的三只柜子',
+          text: '车票在其中一只柜子里。三张纸条只有一张说真话。\n红柜写着“票在蓝柜”。\n蓝柜写着“票不在这里”。\n白柜写着“票不在红柜”。\n你打开哪一只？',
+          choices: ['红柜', '蓝柜', '白柜'], answer: 0,
+          hint: '先看红柜和蓝柜。这两张纸条能同时说真话吗？',
+          reveal: '票就在红柜。前两张说的是相反的话，已经占掉了唯一的真话。白柜那句“票不在红柜”只能是假话。'
+        },
+        {
+          id: 'photo', kind: '原创推理 · 虚构', title: '被剪掉的合影',
+          text: '三个人并排面向镜头，底片没翻转，只剩中间一双鞋。按照片上的左右看，小满在阿北左边，阿北和小满不挨着。\n剩下那双鞋是谁的？',
+          choices: ['小满', '阿北', '阿遥'], answer: 2,
+          hint: '站在中间的人，两边都挨得到。',
+          reveal: '阿遥站在中间。小满和阿北不挨着，只能一左一右站在两头。'
+        },
+        {
+          id: 'clock', kind: '原创推理 · 虚构', title: '灯塔熄灭的那一分钟',
+          text: '港口的钟快了 7 分钟，船上的钟慢了 4 分钟。灯灭时，港口的钟正好指向零点。\n船长看了一眼船上的钟。他写进航海日志的是几点？',
+          choices: ['23:57', '23:49', '00:03'], answer: 1,
+          hint: '先把港口的钟拨回真实时间，再上船。',
+          reveal: '船长写的是 23:49。灯灭时实际是前一天的 23:53，船上的钟还要再慢 4 分钟。'
+        },
+        {
+          id: 'rain', kind: '原创推理 · 虚构', title: '谁带走了红伞？',
+          text: '散场时，三位客人各拿走一把伞，颜色分别是红、黄、蓝。小夏只拿了蓝伞。阿澈拿走的伞跟他那件黄色雨衣颜色不同。\n谁拿了红伞？',
+          choices: ['阿澈', '小夏', '阿岚'], answer: 0,
+          hint: '蓝伞已经有人拿走了。谁又不能拿黄伞？',
+          reveal: '阿澈拿了红伞。蓝伞在小夏手里，阿澈又没拿黄伞，剩下的黄伞就归阿岚。'
+        }
+      ];
+
+      const byId = id => document.getElementById(id);
+      const panel = byId('boredPanel');
+      const trigger = byId('boredBtn');
+      const actions = byId('boredActions');
+      const result = byId('boredResult');
+      const key = 'earth_discovery_seen_v1';
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      let seen = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved.filter(id => cards.some(card => card.id === id));
+      } catch { /* In private browsing the deck can still run in memory. */ }
+
+      function drawCard() {
+        const last = cards.find(card => card.id === seen[seen.length - 1]);
+        if (cards.every(card => seen.includes(card.id))) seen = [];
+        const pool = cards.filter(card => !seen.includes(card.id));
+        const different = pool.filter(card => card.kind !== last?.kind);
+        // Save enough other kinds to separate the final cards of a round.
+        const kinds = new Map();
+        for (const {kind} of pool) kinds.set(kind, (kinds.get(kind) || 0) + 1);
+        const crowded = pool.filter(card => kinds.get(card.kind) > pool.length / 2);
+        const card = pick(crowded.length ? crowded : different.length ? different : pool);
+        seen.push(card.id);
+        try { localStorage.setItem(key, JSON.stringify(seen)); } catch {}
+        return card;
+      }
+
+      function action(label, handle) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          result.textContent = handle();
+          for (const item of actions.children) item.setAttribute('aria-pressed', String(item === button));
+          if (result.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom) {
+            result.scrollIntoView({ block: 'nearest' });
+          }
+        });
+        actions.append(button);
+      }
+
+      function showCard() {
+        const card = drawCard();
+        byId('boredKind').textContent = '✦  ' + card.kind;
+        byId('boredTitle').textContent = card.title;
+        byId('boredText').textContent = card.text;
+        actions.replaceChildren();
+        result.textContent = '';
+        if (card.link) {
+          const link = document.createElement('a');
+          link.textContent = card.link[0] + ' ↗';
+          link.href = card.link[1];
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          actions.append(link);
+        } else if (card.choices) {
+          card.choices.forEach((choice, i) => action(choice, () =>
+            i === card.answer ? card.reveal : '再想想。' + card.hint));
+          action('看答案', () => card.reveal);
+        } else {
+          action(card.play, () => pick(card.outcomes.filter(line => line !== result.textContent)));
+        }
+        if (!panel.open) panel.showModal();
+        panel.scrollTop = 0;
+      }
+
+      trigger.addEventListener('click', showCard);
+      byId('boredNext').addEventListener('click', showCard);
+      byId('boredClose').addEventListener('click', () => panel.close());
+      panel.addEventListener('click', event => {
+        if (event.target !== panel) return;
+        const rect = panel.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
+      });
+      panel.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+      const query = new URLSearchParams(location.search);
+      if (query.get('bored') === '1' && !query.has('quest')) showCard();
+    })();
   </script>
 </body>
 </html>
